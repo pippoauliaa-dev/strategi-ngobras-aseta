@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategi Akuisisi Leads &amp; Paid Ads: NGOBRAS — Batch Januari 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2545;
+      --royal: #0F4C81;
+      --cyan: #00A8E8;
+      --amber: #F5B700;
+      --amber-soft: #FEF5D4;
+      --cyan-soft: #E5F6FD;
+      --navy-soft: #EEF3F8;
+      --bg: #07172C;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --success: #0D9488;
+      --success-soft: #CCFBF1;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --shadow: 0 24px 60px rgba(3, 12, 27, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #10325E 0%, #07172C 70%);
+      color: var(--text);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 9.09%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* App Layout */
+    .deck-shell {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px 76px;
+    }
+
+    .stage-wrapper {
+      width: 100%;
+      max-width: 1220px;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 102px);
+      position: relative;
+    }
+
+    /* Slide Card */
+    .slide {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 36px 44px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateX(28px) scale(0.99);
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .slide.cover-slide {
+      background: linear-gradient(135deg, #071931 0%, var(--navy) 45%, var(--royal) 100%);
+      color: #FFFFFF;
+      padding: 46px 54px;
+    }
+
+    .slide.cover-slide::before {
+      content: "";
+      position: absolute;
+      right: -110px;
+      top: -110px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 168, 232, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .slide.cover-slide::after {
+      content: "";
+      position: absolute;
+      left: -80px;
+      bottom: -140px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 183, 0, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Header inside content slides */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--royal);
+      background: var(--cyan-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: clamp(20px, 2.1vw, 27px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 183, 0, 0.5);
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Common UI Components */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.accent-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .card.accent-blue {
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #FFFFFF;
+      border-color: var(--royal);
+    }
+
+    .card.accent-cyan {
+      background: #F0FAFF;
+      border-color: #BAE6FD;
+    }
+
+    .card.accent-amber {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    .card.accent-danger {
+      background: #FEF2F2;
+      border-color: #FECACA;
+    }
+
+    .card.accent-success {
+      background: #F0FDFA;
+      border-color: #99F6E4;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card.accent-navy .card-title,
+    .card.accent-blue .card-title {
+      color: #FFFFFF;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .pill.cyan { background: var(--cyan); color: #05203C; }
+    .pill.amber { background: var(--amber); color: #2B1D00; }
+    .pill.danger { background: var(--danger); color: #FFFFFF; }
+    .pill.success { background: var(--success); color: #FFFFFF; }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #1E293B;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.15;
+    }
+
+    .card.accent-navy ul.clean,
+    .card.accent-blue ul.clean {
+      color: #E2E8F0;
+    }
+
+    .callout {
+      border-left: 4px solid var(--amber);
+      background: var(--amber-soft);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #332200;
+    }
+
+    .callout.cyan {
+      border-left-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--navy);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-box .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93C5FD;
+      font-weight: 700;
+    }
+
+    .kpi-box .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 3px;
+    }
+
+    .kpi-box .kpi-sub {
+      font-size: 11px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    /* Funnel / 3 Layers */
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .layer-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 220px;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .layer-tag {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .layer-tag span {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--royal);
+      letter-spacing: 0.06em;
+    }
+
+    .layer-tag strong {
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .layer-desc {
+      font-size: 12.2px;
+      line-height: 1.45;
+      color: #1E293B;
+    }
+
+    .layer-output {
+      background: #FFFFFF;
+      border: 1px dashed #94A3B8;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Workflow Steps */
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--royal);
+      border-radius: 10px;
+      padding: 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .flow-step .step-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .flow-step h4 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .flow-step p {
+      font-size: 11.3px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Script Box */
+    .script-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 11.6px;
+      line-height: 1.48;
+      border-left: 4px solid var(--cyan);
+    }
+
+    .script-box strong {
+      color: var(--amber);
+    }
+
+    /* Timeline Table / Gantt */
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.6px;
+    }
+
+    .timeline-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+
+    .timeline-table th:first-child { border-radius: 8px 0 0 0; }
+    .timeline-table th:last-child { border-radius: 0 8px 0 0; }
+
+    .timeline-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      line-height: 1.38;
+    }
+
+    .timeline-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .timeline-table tr.row-pause td {
+      background: #FFFBEB;
+    }
+
+    .timeline-table tr.row-event td {
+      background: #E5F6FD;
+      font-weight: 600;
+    }
+
+    .gantt-bar-wrap {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      align-items: center;
+    }
+
+    .gantt-cell {
+      height: 16px;
+      border-radius: 4px;
+      background: #E2E8F0;
+    }
+
+    .gantt-cell.prep { background: #64748B; }
+    .gantt-cell.ads { background: var(--cyan); }
+    .gantt-cell.pause { background: var(--amber); }
+    .gantt-cell.event { background: var(--navy); }
+
+    /* KPI Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .data-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 11.5px;
+    }
+
+    .data-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 37, 69, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      color: #FFFFFF;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--cyan);
+      color: var(--navy);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.primary {
+      background: var(--amber);
+      color: #1E1400;
+    }
+
+    .nav-btn.primary:hover {
+      background: #FFD038;
+      color: #1E1400;
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+
+    .counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: #CBD5E1;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* Overview Modal */
+    .overview-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 16, 33, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      padding: 28px 36px;
+      overflow-y: auto;
+    }
+
+    .overview-overlay.open {
+      display: flex;
+    }
+
+    .overview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      color: #FFFFFF;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .overview-item {
+      background: #0F2D52;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .overview-item:hover,
+    .overview-item.active {
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .overview-item .ov-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .overview-item .ov-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Print / PDF Styles */
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+
+      .progress-track,
+      .nav-bar,
+      .overview-overlay {
+        display: none !important;
+      }
+
+      .deck-shell {
+        display: block !important;
+        padding: 0 !important;
+        height: auto !important;
+      }
+
+      .stage-wrapper {
+        width: 100% !important;
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        max-height: none !important;
+      }
+
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1;
+        width: 100% !important;
+        height: 185mm !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 10mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        padding: 20px 22px;
+      }
+      .grid-2, .grid-3, .grid-4, .kpi-strip, .flow-row, .layer-row {
+        grid-template-columns: 1fr;
+      }
+      .stage-wrapper {
+        aspect-ratio: auto;
+        height: calc(100vh - 104px);
+      }
+      .slide {
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <main class="deck-shell">
+    <div class="stage-wrapper" id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide cover-slide active" data-title="Cover: Strategi NGOBRAS Batch Januari 2027">
+        <div style="display:flex; justify-content:space-between; align-items:center; position:relative; z-index:2;">
+          <div style="display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700;">
+            <span style="width:9px; height:9px; border-radius:50%; background:var(--amber);"></span>
+            STRATEGY DECK • ACQUISITION &amp; PAID ADS
+          </div>
+          <div style="font-size:12.5px; font-weight:700; color:#BAE6FD;">
+            Powered by <span style="color:var(--amber);">Aseta</span> • PT Nuansa Cerah Informasi
+          </div>
+        </div>
+
+        <div style="position:relative; z-index:2; max-width:880px;">
+          <div style="font-size:13px; font-weight:800; letter-spacing:0.12em; color:var(--cyan); text-transform:uppercase; margin-bottom:10px;">
+            Rencana Eksekusi Desember 2026 – Januari 2027
+          </div>
+          <h1 style="font-size:clamp(28px, 3.6vw, 44px); font-weight:800; line-height:1.14; letter-spacing:-0.025em; margin-bottom:16px;">
+            Strategi Akuisisi Leads &amp; Paid Ads:<br />
+            <span style="color:var(--amber);">NGOBRAS (Ngobrolin Aset)</span> — Batch Januari 2027
+          </h1>
+          <p style="font-size:clamp(14px, 1.35vw, 17px); line-height:1.55; color:#CBD5E1; max-width:780px;">
+            Private Workshop Eksklusif <strong style="color:#FFFFFF;">5 Perusahaan per Batch</strong> (maks. 2 perwakilan/bisnis) untuk segmen <strong style="color:#FFFFFF;">HoReCa, F&amp;B Multi-Outlet, dan Fashion/Garment Bandung</strong> — terkurasi sesuai nilai investasi Aseta <strong style="color:var(--amber);">Rp8–16 Juta</strong> &amp; dipercaya brand F&amp;B multi-cabang Bandung seperti <strong style="color:var(--amber);">Cimol Bojot AA</strong>.
+          </p>
+        </div>
+
+        <div style="position:relative; z-index:2; display:flex; flex-direction:column; gap:14px;">
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-label">Format Sesi</div>
+              <div class="kpi-val">5 Perusahaan</div>
+              <div class="kpi-sub">10 Peserta / Batch (Multi-Batch)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Budget Uji Coba</div>
+              <div class="kpi-val">Rp150rb / mgg</div>
+              <div class="kpi-sub">Total Rp600rb (4 Minggu Aktif)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Target Event</div>
+              <div class="kpi-val">21 &amp; 28 Jan 2027</div>
+              <div class="kpi-sub">Batch 1 &amp; Batch 2 (Pasca-Nataru)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Lokasi Kantor</div>
+              <div class="kpi-val">Bandung</div>
+              <div class="kpi-sub">Jl. Sukahaji No. 58A Sukarasa</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: EVALUASI & PIVOT STRATEGI -->
+      <section class="slide" data-title="Evaluasi & Pivot Strategi">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">01 • Latar Belakang &amp; Pivot</span>
+            <h2 class="slide-title">Evaluasi Program November &amp; Arah Strategi Baru</h2>
+          </div>
+          <div class="slide-badge">Ticket Size: Rp8–16 Juta</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card accent-danger">
+              <div class="card-title">
+                <span class="pill danger">Rencana Awal (Nov 2026)</span>
+                Canvassing Sektor Pendidikan
+              </div>
+              <ul class="clean">
+                <li><strong>Channel:</strong> Canvassing langsung mengundang institusi pendidikan.</li>
+                <li><strong>Hasil:</strong> <strong>Nihil pendaftar</strong> hadir ke kantor.</li>
+                <li><strong>Akar Masalah:</strong> Lead time terlalu mepet, birokrasi persetujuan di sektor pendidikan panjang, dan belum ada filter urgensi masalah aset.</li>
+                <li><strong>Risiko jika dipaksakan:</strong> Biaya tenaga tim sales tinggi tanpa kepastian kuota kursi terisi.</li>
+              </ul>
+            </div>
+
+            <div class="card accent-success">
+              <div class="card-title">
+                <span class="pill success">Strategi Baru (Jan 2027)</span>
+                Paid Ads + Outbound Kurasi B2B
+              </div>
+              <ul class="clean">
+                <li><strong>Channel:</strong> Meta Ads hemat (Rp150rb/mgg) + Outbound DM/WA kurasi langsung.</li>
+                <li><strong>Target Industri:</strong> <strong>HoReCa, F&amp;B Multi-Outlet, Fashion/Garment</strong> di radius Bandung.</li>
+                <li><strong>Format Ramping:</strong> <strong>5 Perusahaan/Batch × 2 Perwakilan = 10 Orang</strong>. Jika &gt;5 pendaftar lolos, dibuka <strong>sistem per batch</strong>.</li>
+                <li><strong>Lead Time Ideal:</strong> 6–7 minggu persiapan menuju Minggu ke-3 &amp; ke-4 Januari.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Kunci Keselarasan Bisnis:</strong> Nilai investasi Aseta paling kecil berada di <strong>Rp8–16 juta</strong>. Karena itu strategi iklan <strong>tidak boleh mengejar volume UMKM mikro</strong>—melainkan mengisi 5 kursi per batch oleh perusahaan dengan aset &ge;30–50 unit atau multi-outlet yang memang sanggup berinvestasi.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 2 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PRIORITAS TARGET INDUSTRI & REVISI POSITIONING -->
+      <section class="slide" data-title="Prioritas Industri & Revisi Positioning">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">02 • Segmentasi &amp; Positioning</span>
+            <h2 class="slide-title">Prioritas Target Industri &amp; Penyesuaian Materi Poster</h2>
+          </div>
+          <div class="slide-badge">Fokus Bandung Raya</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card accent-cyan">
+              <div class="card-title">
+                <span class="pill cyan">#1 Prioritas Utama</span>
+                HoReCa
+              </div>
+              <p style="font-size:11.5px; color:var(--royal); font-weight:700;">Hotel Bintang 2–4, Villa/Resort, Resto Besar</p>
+              <ul class="clean">
+                <li><strong>Profil Aset:</strong> 50–500+ unit (AC, chiller, TV, genset, peralatan dapur, furniture).</li>
+                <li><strong>Pain Point:</strong> Biaya servis bengkak karena komponen telat maintenance; barang sering rusak mendadak saat okupansi tinggi.</li>
+                <li><strong>Daya Beli:</strong> Sangat masuk untuk tiket Rp8–16 juta/tahun.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span class="pill">#2 Prioritas Tinggi</span>
+                F&amp;B Multi-Outlet
+              </div>
+              <p style="font-size:11.5px; color:var(--royal); font-weight:700;">Min. 2–3 Cabang / Central Kitchen / Catering</p>
+              <div style="background:#FEF5D4; border:1px solid #F5B700; border-radius:7px; padding:5px 8px; font-size:11px; color:#2B1D00; font-weight:700;">
+                Social Proof Kuat: Cimol Bojot AA sudah memakai Aseta
+              </div>
+              <ul class="clean">
+                <li><strong>Profil Aset:</strong> Mesin kopi, showcase, freezer, POS, peralatan antar-cabang.</li>
+                <li><strong>Pain Point:</strong> Alat berpindah outlet tanpa catatan; sulit memantau kondisi mesin tiap cabang.</li>
+                <li><strong>Daya Tarik Bukti Nyata:</strong> Mematahkan stigma bahwa Aseta hanya untuk pabrik/korporat berat.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span class="pill">#3 Selektif</span>
+                Fashion / Garment
+              </div>
+              <p style="font-size:11.5px; color:var(--royal); font-weight:700;">Brand Clothing dgn Gudang / Konveksi Menengah</p>
+              <ul class="clean">
+                <li><strong>Profil Aset:</strong> Mesin jahit/sablon, rak gudang, properti studio, display toko/event.</li>
+                <li><strong>Pain Point:</strong> Aset produksi macet menghambat PO; stok sampel &amp; perlengkapan pameran tercecer.</li>
+                <li><strong>Filter Wajib:</strong> Pilih yang punya workshop sendiri, bukan maklon rumahan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card accent-amber" style="padding:10px 15px;">
+            <div style="font-size:12px; line-height:1.45;">
+              <strong style="color:var(--navy);">Revisi Wajib Poster &amp; Catatan Social Proof:</strong>
+              Hilangkan foto helm proyek/werpak dan istilah berat (<em>"mutasi aset"</em>); ganti visual dengan <strong>scan QR/RFID di dapur/outlet/gudang</strong> serta ubah <em>"Tanpa biaya"</em> menjadi <strong>"Private Session — Khusus 5 Perusahaan Terkurasi"</strong>. <em>(Catatan: pastikan izin penyebutan brand Cimol Bojot AA untuk iklan publik, atau jadikan studi kasus langsung di sesi workshop).</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 3 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: STRATEGI 3 LAPIS FILTER ANTI-UMKM MIKRO -->
+      <section class="slide" data-title="3 Lapis Filter Anti-UMKM Mikro">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">03 • Proteksi Kualitas Leads</span>
+            <h2 class="slide-title">Strategi 3 Lapis Filter Agar UMKM Mikro Tidak Memenuhi Kuota</h2>
+          </div>
+          <div class="slide-badge">Seat Protection System</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="layer-stack">
+            <div class="layer-row" style="border-left:5px solid var(--cyan);">
+              <div class="layer-tag">
+                <span>Lapis 1 • Di Iklan</span>
+                <strong>Self-Selection Headline</strong>
+              </div>
+              <div class="layer-desc">
+                Jangan pakai kata <em>"UMKM"</em> atau <em>"Gratis untuk semua bisnis"</em>. Sebutkan syarat skala secara eksplisit di baris pertama iklan: <strong>"Khusus Owner / Ops Manager Multi-Outlet (&ge;2 Cabang), Hotel/Resto Besar, atau Gudang Produksi dengan 50+ Unit Aset."</strong>
+              </div>
+              <div class="layer-output">
+                Efek: Bisnis mikro otomatis men-skip iklan sebelum klik.
+              </div>
+            </div>
+
+            <div class="layer-row" style="border-left:5px solid var(--amber);">
+              <div class="layer-tag">
+                <span>Lapis 2 • Di Penawaran</span>
+                <strong>Exclusive Positioning</strong>
+              </div>
+              <div class="layer-desc">
+                Hapus kesan acara seminar gratisan. Posisikan sebagai <strong>"Private Workshop — Terkurasi 5 Perusahaan per Batch (Wajib Verifikasi Data)"</strong>. Voucher 1 Bulan Aseta dikemas sebagai <strong>"Free Trial Implementasi 1 Bulan"</strong>.
+              </div>
+              <div class="layer-output">
+                Efek: Menarik pengambil keputusan serius, menjauhkan pemburu freebies.
+              </div>
+            </div>
+
+            <div class="layer-row" style="border-left:5px solid var(--navy);">
+              <div class="layer-tag">
+                <span>Lapis 3 • Di Form &amp; WA</span>
+                <strong>Gatekeeper Kurasi</strong>
+              </div>
+              <div class="layer-desc">
+                Wajibkan isi <strong>Jumlah Cabang, Estimasi Jumlah Aset (&lt;30 / 30–100 / &gt;100), dan Jumlah Karyawan</strong>. Hanya perusahaan dengan <strong>&ge;2 cabang atau &ge;30–50 aset</strong> yang di-approve masuk kursi kantor.
+              </div>
+              <div class="layer-output">
+                Efek: 100% kursi kantor diisi calon klien berpotensi Rp8–16 juta.
+              </div>
+            </div>
+          </div>
+
+          <div class="script-box">
+            <strong>Skrip Pengalihan Sopan (Jika Pendaftar Ternyata UMKM Mikro):</strong><br />
+            "Terima kasih sudah mendaftar, Kak. Untuk sesi tatap muka Batch 1 (kapasitas 5 perusahaan), saat ini kami prioritaskan untuk operasional multi-outlet / aset &gt;50 unit agar pembahasan seragam. Data Kakak kami masukkan ke <strong>Waitlist Webinar Online Umum</strong> ya, dan ini kami kirimkan Checklist Audit Aset gratis untuk bisnis Kakak."
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 4 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ARSITEKTUR META ADS (BUDGET RP150RB/MINGGU) -->
+      <section class="slide" data-title="Arsitektur Meta Ads 1-1-3">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">04 • Setup Paid Ads</span>
+            <h2 class="slide-title">Arsitektur Meta Ads Ramping "1-1-3" (Rp150rb / Minggu)</h2>
+          </div>
+          <div class="slide-badge">~Rp21.500 / Hari</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card accent-blue">
+              <div class="card-title">
+                <span class="pill amber">1</span>
+                Campaign
+              </div>
+              <ul class="clean">
+                <li><strong>Objective:</strong> <strong>Leads — Instant Form (Higher Intent)</strong> agar ada layar konfirmasi sebelum submit.</li>
+                <li><strong>Alternatif Testing:</strong> Click to WhatsApp (CTWA) jika ingin chat langsung, namun tetap wajib pakai pesan template filter.</li>
+                <li><strong>Kenapa 1 Campaign:</strong> Agar algoritma tidak terpecah di budget Rp21.500/hari.</li>
+              </ul>
+            </div>
+
+            <div class="card accent-cyan">
+              <div class="card-title">
+                <span class="pill cyan">1</span>
+                Ad Set (Broad Lokal)
+              </div>
+              <ul class="clean">
+                <li><strong>Lokasi:</strong> Radius <strong>10–15 km</strong> dari Jl. Sukahaji No. 58A (Bandung Utara, Tengah, Cimahi, Lembang).</li>
+                <li><strong>Usia:</strong> 25–45 tahun (Owner, Ops Manager, GA, Purchasing).</li>
+                <li><strong>Targeting:</strong> <strong>Broad (tanpa interest berlapis)</strong> agar CPM tetap murah; biarkan copywriting menyaring audiens.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span class="pill">3</span>
+                Variasi Kreatif (Ads)
+              </div>
+              <ul class="clean">
+                <li><strong>Ad 1 (Reels 25 dtk):</strong> Demo scan QR/RFID langsung di alat dapur/AC/gudang.</li>
+                <li><strong>Ad 2 (Carousel):</strong> Khusus HoReCa &amp; F&amp;B Multi-Outlet (fokus mesin &amp; cabang).</li>
+                <li><strong>Ad 3 (Single/Carousel):</strong> Khusus Fashion/Garment (fokus workshop &amp; gudang).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="callout cyan">
+              <strong>Aturan Optimasi Mingguan:</strong> Evaluasi setiap 5–7 hari. Matikan kreatif yang tidak menghasilkan <em>qualified lead</em>, dan pertahankan pemenangnya untuk minggu Push Januari.
+            </div>
+            <div class="callout">
+              <strong>Revisi Metrik Sukses:</strong> Jangan terpaku CPL &lt;Rp20rb jika isinya UMKM mikro. Kejar <strong>Cost per Qualified Lead (CPQL) Rp30rb–Rp50rb</strong> — 3–5 perusahaan qualified/minggu sudah melampaui kebutuhan 1 batch!
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 5 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: STRATEGI KREATIF & DRAFT COPYWRITING -->
+      <section class="slide" data-title="Draft Copywriting & Skrip Reels">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">05 • Materi Iklan Siap Pakai</span>
+            <h2 class="slide-title">Draft Copywriting Iklan &amp; Skrip Video Reels 25 Detik</h2>
+          </div>
+          <div class="slide-badge">2 Angle + 1 Video Hook</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card accent-cyan">
+              <div class="card-title">Angle 1: HoReCa &amp; F&amp;B Multi-Outlet</div>
+              <p style="font-size:11.4px; line-height:1.44; color:#1E293B;">
+                <strong>Headline:</strong> Khusus Owner / Ops Manager Hotel, Resto &amp; F&amp;B (&ge;2 Cabang) Bandung<br /><br />
+                <strong>Body:</strong> Mesin kopi, chiller, atau AC outlet sering rusak mendadak dan lupa jadwal servis? Alat pindah cabang tanpa jejak?<br /><br />
+                Pelajari sistem pelacakan aset berbasis <strong>QR/RFID</strong> yang juga sudah digunakan brand F&amp;B multi-cabang Bandung seperti <strong>Cimol Bojot AA</strong> — di <strong>NGOBRAS Private Session</strong> (Maks. 5 Perusahaan/Batch).<br /><br />
+                <strong>CTA:</strong> Daftar Kurasi Batch Januari (Lokasi: Sukahaji, Bandung).
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Angle 2: Fashion / Garment</div>
+              <p style="font-size:11.4px; line-height:1.44; color:#1E293B;">
+                <strong>Headline:</strong> Khusus Brand Fashion &amp; Konveksi (Punya Gudang/Workshop) Bandung<br /><br />
+                <strong>Body:</strong> Mesin produksi bermasalah mendadak saat kejar PO, atau perlengkapan display &amp; stok gudang susah dilacak?<br /><br />
+                Rapikan alur aset &amp; inspeksi rutin sejak awal tahun. Ikuti diskusi terbatas <strong>hanya 5 perusahaan</strong> bersama tim Aseta + Free Trial 1 Bulan.<br /><br />
+                <strong>CTA:</strong> Ajukan Slot Batch Januari.
+              </p>
+            </div>
+
+            <div class="card accent-navy">
+              <div class="card-title">Skrip Reels 25 Detik (Ad 1)</div>
+              <ul class="clean" style="font-size:11.4px;">
+                <li><strong>0–3 dtk (Hook):</strong> Visual scanner/HP scan stiker QR di AC/mesin. Teks: <em>"Punya &ge;2 cabang F&amp;B atau Hotel di Bandung tapi masih catat alat pakai Excel?"</em></li>
+                <li><strong>4–12 dtk (Problem):</strong> <em>"Pasca ramai Nataru, alat rusak mendadak &amp; barang antar cabang sering hilang jejak."</em></li>
+                <li><strong>13–20 dtk (Solusi):</strong> Tunjukkan dashboard Aseta update otomatis. VO: <em>"Sistem yang sama sudah dipakai operasional F&amp;B multi-cabang seperti Cimol Bojot AA."</em></li>
+                <li><strong>21–25 dtk (CTA):</strong> <em>"Ikut NGOBRAS di Sukahaji Bandung. Private hanya 5 perusahaan/batch. Klik daftar kurasi!"</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 6 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: ALUR KUALIFIKASI WA & ANTI-NO-SHOW -->
+      <section class="slide" data-title="Alur WA & Strategi Anti-No-Show">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">06 • Konversi &amp; Kehadiran</span>
+            <h2 class="slide-title">Alur Kualifikasi WhatsApp &amp; Protokol Anti-No-Show</h2>
+          </div>
+          <div class="slide-badge">Target Show-up &ge;70%</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="flow-row">
+            <div class="flow-step">
+              <span class="step-num">Step 1 • &lt;15 Menit</span>
+              <h4>Lead Masuk</h4>
+              <p>Tim merespons cepat via WA dengan 5 pertanyaan kurasi (Jabatan, Bidang, Cabang, Estimasi Aset, Kendala utama).</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-num">Step 2 • Kurasi</span>
+              <h4>Approval Batch</h4>
+              <p>Lolos (&ge;2 cabang / &ge;30–50 aset) dikunci ke <strong>Batch 1</strong>. Kelebihan pendaftar langsung masuk <strong>Batch 2</strong>.</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-num">Step 3 • H-7</span>
+              <h4>Kunci Kalender</h4>
+              <p>Kirim Google Calendar Invite untuk 2 perwakilan perusahaan + konfirmasi topik masalah yang ingin dibedah.</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-num">Step 4 • H-3</span>
+              <h4>Bangun Antusias</h4>
+              <p>Kirim info akses parkir Jl. Sukahaji No. 58A &amp; teaser demo alat QR/RFID + bonus template checklist.</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-num">Step 5 • H-1 &amp; H-0</span>
+              <h4>Final Check</h4>
+              <p>Konfirmasi kehadiran H-1 sore &amp; kirim link Google Maps H-0 pagi (07.30 WIB) sebelum sesi 09.00 WIB.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card accent-cyan">
+              <div class="card-title">Penguat Nilai Kehadiran (Selain Voucher 1 Bulan)</div>
+              <ul class="clean">
+                <li><strong>Bedah Kasus 1-on-1:</strong> Peserta membawa data/masalah aset perusahaannya untuk dipetakan langsung saat sesi.</li>
+                <li><strong>Gratis Template Audit &amp; Maintenance Aset:</strong> Bisa langsung dipakai tim operasional keesokan harinya.</li>
+                <li><strong>Live Hands-On Demo:</strong> Coba langsung scanner RFID &amp; tagging QR di kantor Aseta + Coffee Break Networking.</li>
+              </ul>
+            </div>
+
+            <div class="card accent-amber">
+              <div class="card-title">Aturan Penjagaan Kuota (Buffer 8–10 Leads)</div>
+              <ul class="clean">
+                <li>Meski kursi per sesi hanya <strong>5 perusahaan</strong>, siapkan <strong>7–8 perusahaan terkurasi</strong> per batch (atau 2–3 perusahaan cadangan di <em>standby list</em>) untuk mengantisipasi pembatalan mendadak H-1.</li>
+                <li>Jika seluruh 5 kursi terkonfirmasi H-2 penuh, pendaftar qualified ke-6 dan seterusnya otomatis dijadwalkan ke <strong>Batch 2 (28 Jan)</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 7 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: PENDAMPING TANPA BIAYA (ZERO-BUDGET BOOSTER) -->
+      <section class="slide" data-title="Outbound Kurasi Tanpa Biaya">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">07 • Zero-Budget Booster</span>
+            <h2 class="slide-title">Outbound Kurasi Manual: Pengisi Kursi Paling Akurat (Rp0)</h2>
+          </div>
+          <div class="slide-badge">Target: 30–50 Prospek Terpilih</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Mengapa Wajib Dikombinasikan dengan Paid Ads?</div>
+              <ul class="clean">
+                <li>Dengan budget iklan Rp150rb/minggu dan target hanya <strong>5 perusahaan/batch</strong>, outbound kurasi memastikan kursi diisi brand yang <strong>100% terverifikasi punya daya beli Rp8–16 juta</strong>.</li>
+                <li><strong>Sumber Target Bandung (Radius Terdekat):</strong>
+                  <br />• <em>Google Maps:</em> Hotel bintang 2–4, Resort Lembang/Dago/Setiabudi, Resto keluarga besar.
+                  <br />• <em>Instagram:</em> Brand F&amp;B &amp; Clothing Bandung yang di bio-nya tertulis <strong>&ge;3 cabang</strong> atau punya <em>central kitchen / workshop</em>.
+                </li>
+                <li><strong>Ritme Kerja:</strong> Kirim <strong>10–15 pesan personal/hari</strong> via DM Instagram, WhatsApp resmi, atau Email manajemen.</li>
+              </ul>
+            </div>
+
+            <div class="card accent-navy">
+              <div class="card-title">Contoh Skrip Undangan Personal (Non-Spam)</div>
+              <div class="script-box" style="background:rgba(255,255,255,0.08); border-left-color:var(--amber);">
+                "Halo tim <strong>[Nama Brand]</strong>, kami dari <strong>Aseta</strong> (kantor di Sukahaji, dekat Pasteur/Setiabudi).<br /><br />
+                Bulan Januari nanti kami adakan <strong>NGOBRAS — Private Workshop</strong> khusus <strong>5 perusahaan Bandung</strong> untuk membedah cara tracking aset operasional &amp; jadwal maintenance mesin/alat pakai <strong>QR/RFID</strong> (biar tidak bocor atau rusak mendadak). Sistem Aseta sendiri saat ini sudah digunakan oleh brand F&amp;B multi-cabang Bandung seperti <strong>Cimol Bojot AA</strong> untuk menjaga aset antar outlet tetap terpantau.<br /><br />
+                Sesi ini terbatas dan bisa dihadiri 2 orang dari tim Ops/GA. Boleh kami kirimkan detail jadwal Batch Januari untuk bahan pertimbangan tim?"
+              </div>
+              <p style="font-size:11.3px; color:#BAE6FD; margin-top:4px;">
+                *Kombinasi pendekatan "tetangga Sukahaji" + social proof lokal <strong>Cimol Bojot AA</strong> meningkatkan rasio balasan secara signifikan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 8 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: ANALISIS DAMPAK PEAK SEASON NATARU -->
+      <section class="slide" data-title="Dampak Peak Season Nataru">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">08 • Analisis Risiko &amp; Momentum</span>
+            <h2 class="slide-title">Dampak Peak Season Nataru: Seberapa Besar Pengaruhnya?</h2>
+          </div>
+          <div class="slide-badge">Dampak: Tinggi (Des) &rarr; Peluang (Jan)</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card accent-danger">
+              <div class="card-title">
+                <span class="pill danger">Dampak Tinggi</span>
+                1. Biaya Iklan Meta Ads
+              </div>
+              <ul class="clean">
+                <li><strong>Lonjakan CPM +30% s/d +70%:</strong> Pada 16 Des – 1 Jan, ribuan brand F&amp;B, retail, &amp; fashion menggeber iklan promo akhir tahun.</li>
+                <li><strong>Efek ke Budget Rp150rb/mgg:</strong> Di lelang iklan yang padat, jangkauan (reach) menyusut drastis dan CPL berisiko melonjak 2x lipat.</li>
+              </ul>
+            </div>
+
+            <div class="card accent-amber">
+              <div class="card-title">
+                <span class="pill amber">Dampak Sangat Tinggi</span>
+                2. Kesibukan Audiens
+              </div>
+              <ul class="clean">
+                <li><strong>Fokus Penuh di Lapangan:</strong> Pertengahan Desember hingga Tahun Baru adalah puncak trafik tertinggi untuk HoReCa, F&amp;B, &amp; Clothing.</li>
+                <li><strong>Risiko Respon Rendah:</strong> Owner &amp; Ops Manager sulit meluangkan waktu untuk membaca form B2B, apalagi hadir ke acara workshop di Desember.</li>
+              </ul>
+            </div>
+
+            <div class="card accent-success">
+              <div class="card-title">
+                <span class="pill success">Peluang Besar</span>
+                3. Efek Balik Awal Januari
+              </div>
+              <ul class="clean">
+                <li><strong>Masalah Aset Muncul Nyata:</strong> Setelah operasional <em>overload</em> saat Nataru, banyak mesin/chiller/AC rusak &amp; alat antar-outlet tercecer.</li>
+                <li><strong>Urgensi Tertinggi (2–21 Jan):</strong> Awal tahun menjadi momen audit sistem — <em>pain point</em> masih hangat sehingga niat hadir &amp; beli jauh lebih kuat.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="callout" style="border-left-color:var(--danger); background:var(--danger-soft); color:#450A0A;">
+              <strong>Jika Dipaksakan Jalan Terus (16 Des – 1 Jan):</strong> Budget iklan habis oleh CPM mahal saat prospek tidak sempat merespons — mengulang risiko sepinya konversi seperti November.
+            </div>
+            <div class="callout cyan">
+              <strong>Strategi Mitigasi Kita:</strong> <strong>Pause Ads total pada 16 Des – 1 Jan</strong> untuk menghemat amunisi, lalu <strong>Push Agresif mulai 2 Jan</strong> saat CPM kembali normal dan pelaku usaha fokus membenahi sistem pasca-Nataru.
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 9 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: TIMELINE EKSEKUSI DESEMBER 2026 - JANUARI 2027 -->
+      <section class="slide" data-title="Timeline Eksekusi Des 2026 - Jan 2027">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">09 • Roadmap &amp; Penjadwalan</span>
+            <h2 class="slide-title">Timeline Eksekusi (Desember 2026 – Januari 2027)</h2>
+          </div>
+          <div class="slide-badge">Hindari CPM Mahal Nataru</div>
+        </div>
+
+        <div class="slide-body">
+          <table class="timeline-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">Periode</th>
+                <th style="width:16%;">Fase</th>
+                <th style="width:37%;">Aktivitas Kunci</th>
+                <th style="width:12%;">Budget Ads</th>
+                <th style="width:20%;">Visual Timeline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>3–8 Des 2026</strong><br /><span style="color:var(--muted); font-size:10.5px;">Minggu 1</span></td>
+                <td><span class="pill">Persiapan</span></td>
+                <td>Revisi poster &amp; rekam Reels 25 dtk; setup Instant Form filter; susun list 50 target outbound HoReCa/F&amp;B.</td>
+                <td><strong>Rp0</strong></td>
+                <td>
+                  <div class="gantt-bar-wrap">
+                    <div class="gantt-cell prep"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>9–15 Des 2026</strong><br /><span style="color:var(--muted); font-size:10.5px;">Minggu 2</span></td>
+                <td><span class="pill cyan">Soft Launch</span></td>
+                <td>Nyalakan 1-1-3 Meta Ads (tes 3 kreatif); mulai kirim 10 DM outbound/hari; kumpulkan pendaftar awal Batch 1.</td>
+                <td><strong>Rp150.000</strong></td>
+                <td>
+                  <div class="gantt-bar-wrap">
+                    <div class="gantt-cell"></div><div class="gantt-cell ads"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="row-pause">
+                <td><strong>16 Des – 1 Jan</strong><br /><span style="color:var(--muted); font-size:10.5px;">Minggu 3–4</span></td>
+                <td><span class="pill amber">PAUSE ADS</span></td>
+                <td>Matikan iklan sementara (hindari CPM mahal &amp; kesibukan operasional Nataru); jaga komunikasi pendaftar awal.</td>
+                <td><strong>Rp0</strong></td>
+                <td>
+                  <div class="gantt-bar-wrap">
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell pause"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2–8 Jan 2027</strong><br /><span style="color:var(--muted); font-size:10.5px;">Minggu 5</span></td>
+                <td><span class="pill cyan">Push Phase 1</span></td>
+                <td>Nyalakan ulang iklan pemenang (angle audit awal tahun); gencarkan outbound DM &amp; WA ke 30 prospek prioritas.</td>
+                <td><strong>Rp150.000</strong></td>
+                <td>
+                  <div class="gantt-bar-wrap">
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell ads"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>9–15 Jan 2027</strong><br /><span style="color:var(--muted); font-size:10.5px;">Minggu 6</span></td>
+                <td><span class="pill cyan">Push Phase 2</span></td>
+                <td>Kunci 5 perusahaan + 2 cadangan untuk Batch 1; pendaftar qualified berikutnya masuk slot Batch 2; kirim GCal H-7.</td>
+                <td><strong>Rp150.000</strong></td>
+                <td>
+                  <div class="gantt-bar-wrap">
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell ads"></div><div class="gantt-cell"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="row-event">
+                <td><strong>16–28 Jan 2027</strong><br /><span style="color:var(--muted); font-size:10.5px;">Minggu 7–8</span></td>
+                <td><span class="pill">EXECUTION</span></td>
+                <td>Reminder H-3, H-1, H-0 &bull; <strong>NGOBRAS Batch 1: Kamis, 21 Jan 2027</strong> &bull; Lanjut <strong>Batch 2: Kamis, 28 Jan 2027</strong>.</td>
+                <td><strong>Rp150.000</strong></td>
+                <td>
+                  <div class="gantt-bar-wrap">
+                    <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell event"></div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout" style="margin-top:2px;">
+            <strong>Catatan Tanggal:</strong> Pemilihan <strong>Kamis, 21 &amp; 28 Januari 2027</strong> memberi jeda 2–3 minggu setelah libur tahun baru agar owner &amp; manajer operasional sudah selesai tutup buku dan siap menata sistem baru.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta</span>
+          <span>Slide 10 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: PROYEKSI BUDGET, KPI & ROI -->
+      <section class="slide" data-title="Proyeksi KPI, ROI & Action Plan">
+        <div class="slide-header">
+          <div>
+            <span class="eyebrow">10 • Target &amp; Return on Investment</span>
+            <h2 class="slide-title">Proyeksi Budget, Funnel KPI &amp; Langkah Selanjutnya</h2>
+          </div>
+          <div class="slide-badge">Potensi ROAS 13x–26x</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Metrik / Tahap Funnel</th>
+                    <th>Target Realistis (4 Mgg Aktif)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Total Budget Paid Ads</strong></td>
+                    <td><strong>Rp600.000</strong> (4 &times; Rp150.000/minggu)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total Leads Masuk (Ads + Outbound)</strong></td>
+                    <td>25 – 35 Leads (CPQL Ads Rp30rb–Rp50rb)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Lolos Kurasi 3 Lapis</strong></td>
+                    <td><strong>10 – 14 Perusahaan</strong> (Skala masuk Rp8–16 jt)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hadir di Kantor (Batch 1 &amp; 2)</strong></td>
+                    <td><strong>5 Perusahaan / Batch</strong> (Total 8–10 Perusahaan)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Target Closing Aseta</strong></td>
+                    <td><strong>1 – 2 Perusahaan</strong> (Tiket Rp8–16 juta/tahun)</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="card accent-blue" style="margin-top:12px;">
+                <div class="card-title">Hitungan ROI Sederhana</div>
+                <p style="font-size:12.5px; line-height:1.48; color:#E2E8F0;">
+                  Dengan biaya iklan total <strong style="color:var(--amber);">Rp600.000</strong>, cukup <strong style="color:#FFFFFF;">1 perusahaan closing paket terendah (Rp8–16 juta)</strong> sudah menghasilkan <strong style="color:var(--amber);">ROAS 13x hingga 26x</strong> — belum termasuk potensi tambahan dari Batch 2.
+                </p>
+              </div>
+            </div>
+
+            <div class="card accent-cyan">
+              <div class="card-title">
+                <span class="pill cyan">Action Checklist</span>
+                Eksekusi Minggu Ini (3–8 Des 2026)
+              </div>
+              <ul class="clean" style="gap:8px; font-size:12.2px;">
+                <li><strong>1. Tetapkan Jadwal Resmi:</strong> Kunci tanggal <strong>Batch 1 (Kamis, 21 Jan 2027)</strong> dan siapkan tanggal cadangan <strong>Batch 2 (Kamis, 28 Jan 2027)</strong>.</li>
+                <li><strong>2. Izin &amp; Mini Case Study Cimol Bojot AA:</strong> Konfirmasi izin penyebutan nama brand untuk materi iklan publik dan siapkan 1–2 poin studi kasus implementasinya untuk sesi workshop.</li>
+                <li><strong>3. Produksi 3 Kreatif Baru:</strong> Revisi poster (hapus helm proyek &amp; ubah kata "Gratis" jadi "Terkurasi 5 Perusahaan") + rekam Reels demo QR/RFID 25 detik.</li>
+                <li><strong>4. Setup Meta Ads 1-1-3 &amp; Quick Reply WA:</strong> Buat Instant Form <em>Higher Intent</em> dengan filter cabang/aset + simpan template pengalihan sopan UMKM mikro.</li>
+                <li><strong>5. Kurasi 50 Prospek Bandung:</strong> Susun list Hotel, Resto besar, F&amp;B Multi-Outlet, &amp; Garment area Sukarasa–Dago–Lembang–Pasteur untuk outbound DM.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>NGOBRAS (Ngobrolin Aset) — Powered by Aseta • PT Nuansa Cerah Informasi</span>
+          <span>Slide 11 / 11</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-bar" aria-label="Navigasi Slide">
+    <button class="nav-btn" id="btnOverview" title="Lihat semua slide (G)">Daftar Slide</button>
+    <button class="nav-btn" id="btnPrev" title="Slide sebelumnya (Panah Kiri)">&larr; Prev</button>
+    <div class="slide-dots" id="dotsContainer"></div>
+    <span class="counter" id="slideCounter">1 / 11</span>
+    <button class="nav-btn" id="btnNext" title="Slide berikutnya (Panah Kanan / Spasi)">Next &rarr;</button>
+    <button class="nav-btn primary" id="btnPrint" title="Cetak atau Simpan sebagai PDF">Cetak / Export PDF</button>
+  </nav>
+
+  <!-- Overview Overlay -->
+  <div class="overview-overlay" id="overviewOverlay">
+    <div class="overview-top">
+      <div>
+        <h3 style="font-size:20px; font-weight:800;">Daftar Slide Presentasi NGOBRAS</h3>
+        <p style="font-size:12.5px; color:#94A3B8; margin-top:2px;">Klik salah satu kartu untuk langsung melompat ke slide tersebut</p>
+      </div>
+      <button class="nav-btn" id="btnCloseOverview">Tutup (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsContainer = document.getElementById('dotsContainer');
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+      const overviewOverlay = document.getElementById('overviewOverlay');
+      const overviewGrid = document.getElementById('overviewGrid');
+
+      let current = 0;
+      const total = slides.length;
+
+      function buildNav() {
+        slides.forEach((slide, idx) => {
+          const dot = document.createElement('button');
+          dot.className = 'dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+          dot.addEventListener('click', () => goTo(idx));
+          dotsContainer.appendChild(dot);
+
+          const item = document.createElement('button');
+          item.className = 'overview-item' + (idx === 0 ? ' active' : '');
+          const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+          item.innerHTML = `<div class="ov-num">Slide ${idx + 1}</div><div class="ov-title">${title}</div>`;
+          item.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          overviewGrid.appendChild(item);
+        });
+      }
+
+      function updateUI() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        Array.from(dotsContainer.children).forEach((d, i) => d.classList.toggle('active', i === current));
+        Array.from(overviewGrid.children).forEach((o, i) => o.classList.toggle('active', i === current));
+        counter.textContent = `${current + 1} / ${total}`;
+        progressFill.style.width = `${((current + 1) / total) * 100}%`;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        updateUI();
+      }
+
+      function toggleOverview(force) {
+        const isOpen = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+        overviewOverlay.classList.toggle('open', isOpen);
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview(true));
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overviewOverlay.classList.contains('open')) {
+          toggleOverview(false);
+          return;
+        }
+        if (overviewOverlay.classList.contains('open')) return;
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key.toLowerCase() === 'g') {
+          toggleOverview();
+        }
+      });
+
+      buildNav();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
